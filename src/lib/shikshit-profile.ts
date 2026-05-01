@@ -1,8 +1,3 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
-
-import { PDFParse } from "pdf-parse";
-
 import {
   certifications,
   education,
@@ -13,26 +8,7 @@ import {
   skills,
 } from "@/data/portfolio";
 
-const MAX_PDF_CHARS = 6500;
-
 let cachedContext: Promise<string> | undefined;
-
-async function readPdfText(relativePath: string) {
-  const filePath = path.join(process.cwd(), "public", relativePath);
-  const data = await readFile(filePath);
-  const parser = new PDFParse({ data });
-
-  try {
-    const result = await parser.getText();
-    return normalizeText(result.text).slice(0, MAX_PDF_CHARS);
-  } finally {
-    await parser.destroy();
-  }
-}
-
-function normalizeText(value: string) {
-  return value.replace(/\s+/g, " ").trim();
-}
 
 function joinList(values: string[]) {
   return values.filter(Boolean).join(", ");
@@ -87,17 +63,5 @@ export function getShikshitProfileContext() {
 }
 
 async function buildShikshitProfileContext() {
-  const [profilePdfText, resumePdfText] = await Promise.all([
-    readPdfText("assets/profile.pdf").catch(() => ""),
-    readPdfText("assets/resume.pdf").catch(() => ""),
-  ]);
-
-  return `${structuredPortfolioSummary()}
-
-Source document excerpts:
-LinkedIn profile PDF (public/assets/profile.pdf):
-${profilePdfText || "No extractable text was available from profile.pdf."}
-
-Resume PDF (public/assets/resume.pdf):
-${resumePdfText || "No extractable text was available from resume.pdf."}`;
+  return structuredPortfolioSummary();
 }

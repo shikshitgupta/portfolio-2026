@@ -80,7 +80,7 @@ const profileTool = tool(
   {
     name: "get_shikshit_profile",
     description:
-      "Returns Shikshit Gupta's local portfolio knowledge base, built from public/assets/profile.pdf, public/assets/resume.pdf, and structured portfolio data. Use for questions about Shikshit's identity, resume, work, skills, experience, education, projects, interests, career, or vision.",
+      "Returns Shikshit Gupta's local structured portfolio knowledge base. Use for questions about Shikshit's identity, resume, work, skills, experience, education, projects, interests, career, or vision.",
     schema: {
       type: "object",
       properties: {

@@ -61,17 +61,17 @@ type ChatResponse = {
 
 type ChatStreamEvent =
   | {
-      type: "chunk";
-      text: string;
-    }
+    type: "chunk";
+    text: string;
+  }
   | {
-      type: "done";
-      citations?: Citation[];
-    }
+    type: "done";
+    citations?: Citation[];
+  }
   | {
-      type: "error";
-      error: string;
-    };
+    type: "error";
+    error: string;
+  };
 
 const STORAGE_KEY = "portfolio.assistant.conversations.v1";
 const ASSISTANT_LABEL = "Portfolio Assistant";
@@ -562,9 +562,8 @@ export default function Home() {
   return (
     <main className="flex h-dvh overflow-hidden bg-[#fbfaf8] text-[#222321]">
       <aside
-        className={`${
-          sidebarOpen ? "translate-x-0" : "-translate-x-full"
-        } fixed inset-y-0 left-0 z-30 flex w-[85vw] max-w-[20rem] flex-col border-r border-[#e8e3dd] bg-[#f4f0eb] transition-transform duration-300 lg:static lg:w-72 lg:translate-x-0`}
+        className={`${sidebarOpen ? "translate-x-0" : "-translate-x-full"
+          } fixed inset-y-0 left-0 z-30 flex w-[85vw] max-w-[20rem] flex-col border-r border-[#e8e3dd] bg-[#f4f0eb] transition-transform duration-300 lg:static lg:w-72 lg:translate-x-0`}
       >
         <div className="flex h-14 items-center justify-between border-b border-[#e4ded7] px-3">
           <div className="flex items-center gap-3">
@@ -612,11 +611,10 @@ export default function Home() {
 
               return (
                 <div
-                  className={`group rounded-2xl border ${
-                    isActive
-                      ? "border-[#e2d7cf] bg-white shadow-sm"
-                      : "border-transparent hover:bg-[#ece6de]"
-                  }`}
+                  className={`group rounded-2xl border ${isActive
+                    ? "border-[#e2d7cf] bg-white shadow-sm"
+                    : "border-transparent hover:bg-[#ece6de]"
+                    }`}
                   key={conversation.id}
                 >
                   <button
@@ -739,7 +737,7 @@ export default function Home() {
                     width={64}
                   />
                   <h2 className="mx-auto max-w-[18rem] text-2xl font-semibold leading-snug tracking-normal text-[#242421] sm:max-w-none sm:text-3xl">
-                    Hi Shikshit, how can I help you today?
+                    Hi, I am Alfi, how can I help you today?
                   </h2>
                   <p className="mx-auto mt-3 max-w-xs text-sm leading-6 text-[#736c65]">
                     Ask anything. I&apos;ll keep it simple and helpful.
@@ -753,76 +751,74 @@ export default function Home() {
                   const hasImages = !!message.images?.length;
 
                   return (
-                  <article
-                    className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}
-                    key={message.id}
-                  >
-                    <div
-                      className={`flex w-full max-w-[92%] flex-col gap-2 sm:max-w-[78%] ${
-                        message.role === "user" ? "items-end" : "items-start"
-                      }`}
+                    <article
+                      className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}
+                      key={message.id}
                     >
-                      {hasImages && (
-                        <div className="ml-auto grid max-w-xs grid-cols-2 gap-2 sm:max-w-sm">
-                          {message.images?.map((image) => (
-                            <div
-                              className="overflow-hidden rounded-2xl border border-[#e8e1da] bg-white shadow-[0_10px_26px_rgba(15,23,42,0.10)]"
-                              key={image.id}
-                            >
-                              {image.mimeType === "image/heic" || image.mimeType === "image/heif" ? (
-                                <div className="flex aspect-square items-center justify-center px-3 text-center text-xs text-[#766f68]">
-                                  {image.name}
-                                </div>
-                              ) : (
-                                <Image
-                                  alt={image.name}
-                                  className="aspect-square h-auto w-full object-cover"
-                                  height={180}
-                                  src={image.dataUrl}
-                                  unoptimized
-                                  width={180}
-                                />
-                              )}
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                      {!!visibleContent && (
-                        <div
-                          className={`rounded-[1.35rem] px-4 py-3 text-sm leading-6 sm:text-[15px] ${
-                            message.role === "user"
-                              ? "rounded-br-md bg-[#242421] text-white shadow-sm"
-                              : "rounded-bl-md bg-white text-[#252421] shadow-[0_12px_34px_rgba(15,23,42,0.10)] ring-1 ring-[#e8e1da]"
+                      <div
+                        className={`flex w-full max-w-[92%] flex-col gap-2 sm:max-w-[78%] ${message.role === "user" ? "items-end" : "items-start"
                           }`}
-                        >
-                          <div>{renderMessageContent(visibleContent)}</div>
-                        </div>
-                      )}
-                      {!!message.citations?.length && (
-                        <div className="mt-4 border-t border-[#eee8e1] pt-3">
-                          <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8b847c]">
-                            Sources
-                          </p>
-                          <div className="flex flex-wrap gap-2">
-                            {message.citations.map((citation) => (
-                              <a
-                                className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-[#eee1d8] bg-[#fbfaf8] px-3 py-1.5 text-xs font-medium text-[#5b5550] hover:border-[#94a3b8]"
-                                href={citation.uri}
-                                key={citation.uri}
-                                rel="noreferrer"
-                                target="_blank"
+                      >
+                        {hasImages && (
+                          <div className="ml-auto grid max-w-xs grid-cols-2 gap-2 sm:max-w-sm">
+                            {message.images?.map((image) => (
+                              <div
+                                className="overflow-hidden rounded-2xl border border-[#e8e1da] bg-white shadow-[0_10px_26px_rgba(15,23,42,0.10)]"
+                                key={image.id}
                               >
-                                <span className="truncate">
-                                  {citation.title || new URL(citation.uri).hostname}
-                                </span>
-                                <ExternalLink className="size-3 shrink-0" />
-                              </a>
+                                {image.mimeType === "image/heic" || image.mimeType === "image/heif" ? (
+                                  <div className="flex aspect-square items-center justify-center px-3 text-center text-xs text-[#766f68]">
+                                    {image.name}
+                                  </div>
+                                ) : (
+                                  <Image
+                                    alt={image.name}
+                                    className="aspect-square h-auto w-full object-cover"
+                                    height={180}
+                                    src={image.dataUrl}
+                                    unoptimized
+                                    width={180}
+                                  />
+                                )}
+                              </div>
                             ))}
                           </div>
-                        </div>
-                      )}
-                    </div>
-                  </article>
+                        )}
+                        {!!visibleContent && (
+                          <div
+                            className={`rounded-[1.35rem] px-4 py-3 text-sm leading-6 sm:text-[15px] ${message.role === "user"
+                              ? "rounded-br-md bg-[#242421] text-white shadow-sm"
+                              : "rounded-bl-md bg-white text-[#252421] shadow-[0_12px_34px_rgba(15,23,42,0.10)] ring-1 ring-[#e8e1da]"
+                              }`}
+                          >
+                            <div>{renderMessageContent(visibleContent)}</div>
+                          </div>
+                        )}
+                        {!!message.citations?.length && (
+                          <div className="mt-4 border-t border-[#eee8e1] pt-3">
+                            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8b847c]">
+                              Sources
+                            </p>
+                            <div className="flex flex-wrap gap-2">
+                              {message.citations.map((citation) => (
+                                <a
+                                  className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-[#eee1d8] bg-[#fbfaf8] px-3 py-1.5 text-xs font-medium text-[#5b5550] hover:border-[#94a3b8]"
+                                  href={citation.uri}
+                                  key={citation.uri}
+                                  rel="noreferrer"
+                                  target="_blank"
+                                >
+                                  <span className="truncate">
+                                    {citation.title || new URL(citation.uri).hostname}
+                                  </span>
+                                  <ExternalLink className="size-3 shrink-0" />
+                                </a>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    </article>
                   );
                 })}
                 {isSending && (
