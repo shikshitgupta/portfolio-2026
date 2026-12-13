@@ -1,5 +1,6 @@
 import {
   certifications,
+  domains,
   education,
   experiences,
   profile,
@@ -45,6 +46,7 @@ GitHub: ${profile.github}
 Resume page: ${profile.resume}
 Resume PDF: ${profile.resumePdf}
 Core positioning: ${resumeData.summary}
+Domains worked in: ${joinList(domains)}
 Skills: ${resumeData.skills.map((group) => `${group.label}: ${joinList(group.items)}`).join(" | ")}
 Certifications: ${joinList(resumeData.certifications)}; portfolio certification groups: ${joinList(certifications.map((item) => item.title))}
 Education:

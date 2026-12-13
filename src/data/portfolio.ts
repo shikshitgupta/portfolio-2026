@@ -1,6 +1,6 @@
 export const profile = {
   name: "Shikshit Gupta",
-  role: "Senior AI Engineer",
+  role: "Senior AI Architect",
   location: "New York, NY",
   email: "guptashikshit@gmail.com",
   phone: "(917) 536-4813",
@@ -13,7 +13,8 @@ export const profile = {
 };
 
 export const heroRoles = [
-  "Senior AI Engineer",
+  "Senior AI Architect",
+  "Graph RAG Engineer",
   "LLM Systems Builder",
   "GenAI Product Engineer",
   "Data Scientist",
@@ -36,10 +37,12 @@ export const stats = [
   { value: "4", label: "Industries" },
 ];
 
+export const domains = ["Biopharma", "Ecommerce", "Fitness", "Edtech"];
+
 export const capabilities = [
   {
     title: "AI Engineering",
-    body: "LLM orchestration, RAG pipelines, multimodal systems, fine-tuning, memory layers, and structured outputs.",
+    body: "LLM orchestration, RAG and Graph RAG pipelines, knowledge graphs, multimodal systems, fine-tuning, memory layers, and structured outputs.",
   },
   {
     title: "Production Systems",
@@ -76,10 +79,25 @@ export const skills = [
 
 export const experiences = [
   {
-    company: "Alfamodo Lifestyle",
-    role: "Senior AI Engineer",
+    company: "UsefulBI Corporation",
+    role: "Senior AI Architect",
     location: "New York, NY",
-    duration: "Dec 2024 - Present",
+    duration: "Oct 2026 - Present",
+    image: "/assets/usefulbi.jpg",
+    website: "https://www.usefulbi.com/",
+    summary:
+      "Architecting AI applications on AWS (Bedrock AgentCore, EKS, IAM) for clinical biopharma clients across CSR authoring, protocol drafting, semantic layers, and IT financial management.",
+    highlights: [
+      "Engineered a Graph RAG pipeline for pharma data: an OWL/RDF ontology of core business entities, source-to-class mapping, and entity/relationship extraction into a knowledge graph.",
+      "Delivered an end-to-end ITFM assistant on Bedrock AgentCore with MCP tools, DynamoDB, and bulk budget imports.",
+      "Secured agents with a custom JWT authorizer on AgentCore Gateway, delegated-actor identity checks, and Bedrock Guardrails.",
+    ],
+  },
+  {
+    company: "Alfamodo Lifestyle",
+    role: "Lead Forward Deployed Engineer",
+    location: "New York, NY",
+    duration: "Dec 2024 - Sep 2026",
     image: "/assets/alfamodo.jpg",
     website: "https://www.alfamodo.com/",
     summary:
@@ -265,9 +283,9 @@ export const projects = [
 ];
 
 export const resumeData = {
-  headline: "AI Engineer",
+  headline: "Senior AI Architect",
   summary:
-    "Senior AI Engineer building stateful agents, RAG pipelines, multimodal systems, cloud-native services, and data products across commerce, education, finance, fitness, and enterprise platforms.",
+    "Senior AI Architect building agentic systems, Graph RAG and knowledge-graph pipelines, secure AWS AI platforms, and data products across clinical biopharma, commerce, education, finance, and fitness.",
   contact: [
     { label: "Phone", value: "(917) 536-4813", href: "tel:9175364813" },
     { label: "Email", value: "guptashikshit@gmail.com", href: "mailto:guptashikshit@gmail.com" },
@@ -277,10 +295,25 @@ export const resumeData = {
   ],
   experience: [
     {
-      role: "Senior AI Engineer",
+      role: "Senior AI Architect",
+      company: "UsefulBI Corporation",
+      location: "New York, NY",
+      duration: "Oct 2026 - Present",
+      bullets: [
+        "Architect AI apps on AWS (AgentCore, EKS, IAM) for a biopharma client: CSR, protocol drafting, semantic layer, ITFM.",
+        "Engineered a Graph RAG pipeline for pharma data: designed an OWL/RDF ontology of the client's core business entities, mapped structured and unstructured sources to its classes and properties, and extracted entities and relationships into a knowledge graph.",
+        "Developed the data accelerator for Exelixis's semantic-layer chatbot, mapping structured and unstructured data into its model.",
+        "Implemented Graph RAG accelerators for an executive chatbot with role-based access on the graph, so leaders see only their data.",
+        "Delivered an end-to-end ITFM assistant on Bedrock AgentCore with MCP tools, DynamoDB, and bulk budget imports.",
+        "Secured agents with a custom JWT authorizer on AgentCore Gateway, delegated-actor identity checks, and Bedrock Guardrails.",
+        "Initiated a pharma logistics engagement: created 2+ POCs, a data and system blueprint, and onboarding demos for the client.",
+      ],
+    },
+    {
+      role: "Lead Forward Deployed Engineer",
       company: "Alfamodo Lifestyle",
       location: "New York, NY",
-      duration: "Dec 2024 - Present",
+      duration: "Dec 2024 - Sep 2026",
       bullets: [
         "Engineered stateful AI Agent system using Gemini and structured memory, replacing manual processes and improving efficiency by 40%.",
         "Built MCP Server-powered backend and client to enable AI agents to autonomously call tools and query databases, supporting 5K+ daily requests with observability via LangSmith.",
@@ -334,11 +367,11 @@ export const resumeData = {
     },
     {
       label: "AI & Machine Learning",
-      items: ["PyTorch", "LangChain", "LangGraph", "Transformers", "Qdrant", "LLM Integration", "Agentic Systems", "RAG"],
+      items: ["PyTorch", "LangChain", "LangGraph", "Transformers", "Qdrant", "LLM Integration", "Agentic Systems", "RAG", "Graph RAG", "OWL/RDF Ontologies", "Knowledge Graphs", "MCP"],
     },
     {
       label: "Cloud Architecture",
-      items: ["AWS", "Lambda", "Bedrock", "DynamoDB", "SageMaker", "MLFlow", "Airflow", "Docker", "Kubernetes"],
+      items: ["AWS", "Lambda", "Bedrock AgentCore", "Bedrock Guardrails", "DynamoDB", "EKS", "IAM", "SageMaker", "MLFlow", "Airflow", "Docker", "Kubernetes"],
     },
   ],
   certifications: [

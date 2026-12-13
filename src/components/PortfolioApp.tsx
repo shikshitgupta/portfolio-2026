@@ -28,6 +28,7 @@ import {
 import {
   capabilities,
   certifications,
+  domains,
   education,
   experiences,
   heroImages,
@@ -414,6 +415,16 @@ function About() {
                   <p className="mt-2 text-sm leading-6 text-slate-600">{item.body}</p>
                 </div>
               ))}
+            </div>
+            <div className="mt-8">
+              <div className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-500">Domains I have worked in</div>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {domains.map((item) => (
+                  <span key={item} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700">
+                    {item}
+                  </span>
+                ))}
+              </div>
             </div>
             <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
               {stats.map((item) => (
